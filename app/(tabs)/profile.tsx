@@ -1,3 +1,4 @@
+import { useAuth } from "@/Context/AuthContext";
 import {
   Bell,
   ChevronRight,
@@ -9,6 +10,7 @@ import {
   Settings,
   Shield,
   Star,
+  User,
 } from "lucide-react-native";
 import React, { useRef, useState } from "react";
 import {
@@ -22,6 +24,7 @@ import {
 const Profile = () => {
   const [activeTab, setActiveTab] = useState("favorites");
   const fadeAnim = useRef(new Animated.Value(1)).current;
+  const { signOut, user } = useAuth()
 
   const handleTabChange = (tab) => {
     Animated.sequence([
@@ -43,7 +46,7 @@ const Profile = () => {
     { icon: Shield, label: "Privacy & Security", color: "#34D399" },
     { icon: Settings, label: "App Settings", color: "#A78BFA" },
     { icon: HelpCircle, label: "Help & Support", color: "#FB923C" },
-    { icon: LogOut, label: "Sign Out", color: "#F87171" },
+
   ];
 
   const favoriteMovies = [
@@ -68,11 +71,11 @@ const Profile = () => {
         <View className="bg-white/5 rounded-3xl p-6 mb-6 border border-white/10">
           <View className="flex-row items-center mb-5">
             <View className="w-20 h-20 rounded-full bg-purple-400 justify-center items-center relative mr-4">
-              <Text className="text-white text-2xl font-bold">JS</Text>
+              <Text className="text-white text-2xl font-bold"><User color={"#ffffff"} /></Text>
               <View className="absolute w-5 h-5 bg-green-400 border-2 border-white rounded-full bottom-1 right-1" />
             </View>
             <View className="flex-1">
-              <Text className="text-white text-lg font-bold">John Smith</Text>
+              <Text className="text-white text-lg font-bold">{user?.name}</Text>
               <Text className="text-white/60 text-sm mb-1">Movie Enthusiast</Text>
               <View className="flex-row items-center">
                 <Text className="text-white/50 text-xs">Member since 2023</Text>
@@ -113,9 +116,8 @@ const Profile = () => {
               className={`flex-1 py-3 rounded-xl ${activeTab === tab ? "bg-purple-400" : ""}`}
             >
               <Text
-                className={`text-center font-medium text-sm ${
-                  activeTab === tab ? "text-white" : "text-white/60"
-                }`}
+                className={`text-center font-medium text-sm ${activeTab === tab ? "text-white" : "text-white/60"
+                  }`}
               >
                 {tab.charAt(0).toUpperCase() + tab.slice(1)}
               </Text>
@@ -186,6 +188,19 @@ const Profile = () => {
             </TouchableOpacity>
           );
         })}
+
+        <TouchableOpacity
+
+          onPress={signOut}
+          className="bg-white/5 rounded-2xl border border-white/10 p-4 flex-row justify-between items-center mb-2"
+        >
+
+          <View className="flex-row items-center">
+            <LogOut size={20} color="#F87171" />
+            <Text className="text-white ml-3">Sign Out</Text>
+          </View>
+          <ChevronRight size={18} color="#888" />
+        </TouchableOpacity>
       </ScrollView>
     </View>
   );
