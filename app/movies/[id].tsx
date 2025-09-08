@@ -15,6 +15,7 @@ import YoutubePlayer from "react-native-youtube-iframe";
 import { icons } from "@/constants/icons";
 
 import { fetchMovieDetails, fetchMovieTrailer } from "@/services/api";
+import { saveMovie } from "@/services/saveMovie";
 import useFetch from "@/services/useFetch";
 import { Bookmark } from "lucide-react-native";
 
@@ -42,8 +43,20 @@ const Details = () => {
     fetchMovieDetails(id as string)
   );
 
+
   const [trailerKey, setTrailerKey] = useState<string | null>(null);
   const [showTrailer, setShowTrailer] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  const handleSave = async () => {
+    await saveMovie({
+      id: movie.id,
+      title: movie.title,
+      poster: movie.poster
+    });
+
+    setSaved(true);
+  };
 
   // Fetch trailer when movie loads
   useEffect(() => {
@@ -99,7 +112,14 @@ const Details = () => {
         <View className="flex-col items-start justify-center mt-5 px-5">
           <View className="flex justify-between">
             <Text className="text-white font-bold text-xl">{movie?.title}</Text>
-            <Bookmark size={30} color="#ffffff" className="absolute top-0 right-0" />
+            <TouchableOpacity
+              onPress={handleSave}
+              className={`p-3 rounded-xl ${saved ? "bg-green-600" : "bg-light-20"}`}
+            >
+              <Text className="text-white text-center font-semibold">
+                {saved ? "Saved" : <Bookmark color={'#ffffff'}/>}
+              </Text>
+            </TouchableOpacity>
           </View>
           <View className="flex-row items-center gap-x-1 mt-2">
             <Text className="text-light-200 text-sm">
