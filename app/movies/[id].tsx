@@ -16,6 +16,7 @@ import { icons } from "@/constants/icons";
 
 import { fetchMovieDetails, fetchMovieTrailer } from "@/services/api";
 import useFetch from "@/services/useFetch";
+import { Bookmark } from "lucide-react-native";
 
 interface MovieInfoProps {
   label: string;
@@ -24,6 +25,9 @@ interface MovieInfoProps {
 
 const MovieInfo = ({ label, value }: MovieInfoProps) => (
   <View className="flex-col items-start justify-center mt-5">
+
+
+
     <Text className="text-light-200 font-normal text-sm">{label}</Text>
     <Text className="text-light-100 font-bold text-sm mt-2">
       {value || "N/A"}
@@ -93,7 +97,10 @@ const Details = () => {
 
         {/* Movie Details */}
         <View className="flex-col items-start justify-center mt-5 px-5">
-          <Text className="text-white font-bold text-xl">{movie?.title}</Text>
+          <View className="flex justify-between">
+            <Text className="text-white font-bold text-xl">{movie?.title}</Text>
+            <Bookmark size={30} color="#ffffff" className="absolute top-0 right-0" />
+          </View>
           <View className="flex-row items-center gap-x-1 mt-2">
             <Text className="text-light-200 text-sm">
               {movie?.release_date?.split("-")[0]} •

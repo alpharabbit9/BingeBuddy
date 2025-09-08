@@ -37,6 +37,38 @@ const AuthProvider = ({ children }) => {
         setLoading(false);
     };
 
+    // Inside AuthProvider
+
+    const signup = async ({ email, password, name }: { email: string; password: string; name?: string }) => {
+        setLoading(true);
+        try {
+            // Create new user
+            const newUser = await account.create(
+                'unique()', // Appwrite will auto-generate a unique ID
+                email,
+                password,
+                name // optional
+            );
+
+            // Create session immediately after signup
+            await account.createEmailPasswordSession(email, password);
+
+            // Get user info and session
+            const responseUser = await account.get();
+            const responseSession = await account.get();
+            setUser(responseUser);
+            setSession(responseSession);
+        } catch (error) {
+            console.log("Error in signUp:", error);
+            setUser(null);
+            setSession(null);
+            throw error;
+        } finally {
+            setLoading(false);
+        }
+    };
+
+
     const signin = async ({ email, password }) => {
         setLoading(true);
 
@@ -58,7 +90,7 @@ const AuthProvider = ({ children }) => {
 
     const signOut = async () => {
         setLoading(true);
-        
+
         try {
             await account.deleteSession("current");
             setSession(null);
@@ -66,7 +98,7 @@ const AuthProvider = ({ children }) => {
         } catch (error) {
             console.log("Error in signOut: ", error);
         }
-        
+
         setLoading(false);
     };
 
@@ -74,6 +106,7 @@ const AuthProvider = ({ children }) => {
         session,
         user,
         loading,
+        signup,
         signin,
         signOut
     };
@@ -91,13 +124,14 @@ const AuthProvider = ({ children }) => {
 
 const useAuth = () => {
     const context = useContext(AuthContext);
-    
+
     // ✅ FIX: Proper error handling
     if (!context) {
         throw new Error('useAuth must be used within an AuthProvider');
     }
-    
+
     return context;
 };
 
 export { AuthContext, AuthProvider, useAuth };
+

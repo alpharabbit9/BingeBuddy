@@ -19,6 +19,14 @@ export default function RootLayout() {
               name="movies/[id]"
               options={{ headerShown: false }}
             />
+            <Stack.Screen
+              name="SignIn"
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="SignUp"
+              options={{ headerShown: false }}
+            />
           </Stack>
         </>
       </AuthProvider>
