@@ -1,3 +1,4 @@
+ 
 import { icons } from '@/constants/icons';
 import { images } from '@/constants/images';
 import React, { useState } from 'react';
@@ -60,6 +61,8 @@ const dummyMovies = [
     dateAdded: "2024-02-20"
   }
 ];
+
+// const {user , checkAuth} = useAuth()
 
 export default function Saved() {
   const [movies, setMovies] = useState(dummyMovies);
